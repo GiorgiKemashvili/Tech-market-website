@@ -425,14 +425,43 @@ async function loadProductsFromApi(apiBase, category, search) {
   return Array.isArray(products) ? products : [];
 }
 
+function getRepoBaseUrl() {
+  const { origin, pathname } = window.location;
+  const dir = pathname.replace(/\/[^/]*$/, "/");
+  return origin + dir;
+}
+
+function getStaticProductsUrls() {
+  const base = getRepoBaseUrl();
+  return [
+    base + "data/products.json",
+    new URL("data/products.json", window.location.href).href,
+  ];
+}
+
 async function loadProductsFromStatic(category, search) {
-  const url = new URL("data/products.json", window.location.href).href;
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Could not load ${url}`);
+  if (Array.isArray(window.PRODUCTS_CATALOG) && window.PRODUCTS_CATALOG.length) {
+    return filterProducts(window.PRODUCTS_CATALOG, category, search);
   }
-  const products = await response.json();
-  return filterProducts(products, category, search);
+
+  let lastError;
+  for (const url of getStaticProductsUrls()) {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} for ${url}`);
+      }
+      const products = await response.json();
+      if (!Array.isArray(products)) {
+        throw new Error("Invalid products data");
+      }
+      return filterProducts(products, category, search);
+    } catch (err) {
+      lastError = err;
+    }
+  }
+
+  throw lastError || new Error("Could not load products");
 }
 
 // =======================================
