@@ -18,8 +18,6 @@
     "გერმანია (EUR €)": "Germany (EUR €)",
     "ამერიკა (USD $)": "USA (USD $)",
     "დიდი ბრიტანეთი (GPB £)": "United Kingdom (GBP £)",
-    "ენა": "Language",
-    "ქართული": "Georgian",
     "შესვლა": "Log in",
     "რეგისტრაცია": "Sign up",
     "ჩემი ანგარიში": "My account",
@@ -201,6 +199,7 @@
     if (!parent) return true;
     const tag = parent.tagName;
     if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return true;
+    if (parent.closest("[data-i18n-ignore]")) return true;
     return !node.nodeValue.trim();
   }
 
@@ -265,8 +264,18 @@
 
   function updateLanguageButton() {
     const btn = document.querySelector("#language-btn strong");
+    const label = document.querySelector("#language-switcher .lang-label");
+    const quickKa = document.getElementById("lang-quick-ka");
+
     if (btn) {
       btn.textContent = currentLang === "en" ? "English" : "ქართული";
+    }
+    if (label) {
+      label.textContent =
+        currentLang === "en" ? "ენა / Language" : "ენა";
+    }
+    if (quickKa) {
+      quickKa.hidden = currentLang !== "en";
     }
     document.querySelectorAll(".lang-option").forEach((el) => {
       el.classList.toggle("active", el.dataset.lang === currentLang);

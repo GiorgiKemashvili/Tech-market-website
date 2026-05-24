@@ -68,13 +68,14 @@
           </ul>
         </div>
         <div class="vr text-white"></div>
-        <!-- Language Translator -->
-        <div class="dropdown text-end small">
-          <span>ენა</span><br>
-          <button id="language-btn" class="btn btn-sm text-white dropdown-toggle p-0 border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <!-- Language Translator (not auto-translated — always visible) -->
+        <div id="language-switcher" class="dropdown text-end small language-switcher" data-i18n-ignore>
+          <span class="lang-label">ენა</span><br>
+          <button id="language-btn" class="btn btn-sm text-white dropdown-toggle p-0 border-0 language-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Change language">
+            <i class="bi bi-globe2" aria-hidden="true"></i>
             <strong>ქართული</strong>
           </button>
-          <ul class="dropdown-menu">
+          <ul class="dropdown-menu dropdown-menu-end">
             <li><a class="dropdown-item lang-option" href="#" data-lang="ka" onclick="translatePage('georgian'); return false;">ქართული</a></li>
             <li><a class="dropdown-item lang-option" href="#" data-lang="en" onclick="translatePage('english'); return false;">English</a></li>
           </ul>
@@ -879,6 +880,9 @@
     </div>
   </div>
  </footer>
+<button type="button" id="lang-quick-ka" hidden onclick="translatePage('georgian'); return false;" aria-label="Switch to Georgian">
+  <i class="bi bi-globe2" aria-hidden="true"></i> ქართული
+</button>
  <script src="js/i18n.js"></script>
  <script src="js/config.js"></script>
  <script src="js/script.js"></script>

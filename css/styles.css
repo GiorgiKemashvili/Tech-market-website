@@ -839,7 +839,7 @@ html, body {
    Make layout perfect on 320px
    ============================= */
 @media (max-width: 380px) {
-  .dropdown {
+  .main-header .dropdown:not(.language-switcher) {
     display: none;
   }
 }
@@ -1233,12 +1233,62 @@ html, body {
 /* ===========================
    Language Translator Dropdown
    =========================== */
-#language-btn {
-  transition: color 0.3s ease;
+.language-switcher {
+  flex-shrink: 0;
+  min-width: 5.5rem;
 }
 
-#language-btn:hover {
-  color: #00b8d4 !important;
+.language-switcher .lang-label {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.language-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem !important;
+  border: 1px solid rgba(0, 200, 240, 0.85) !important;
+  border-radius: 999px;
+  background: rgba(0, 200, 240, 0.12);
+  box-shadow: 0 0 0 1px rgba(0, 200, 240, 0.25);
+  transition: color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+#language-btn:hover,
+.language-toggle:hover {
+  color: #00e5ff !important;
+  background: rgba(0, 200, 240, 0.22);
+  box-shadow: 0 0 12px rgba(0, 200, 240, 0.45);
+}
+
+#lang-quick-ka {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10000;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: linear-gradient(135deg, #00b8d4, #0077b6);
+  box-shadow: 0 4px 18px rgba(0, 184, 212, 0.55);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#lang-quick-ka:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(0, 184, 212, 0.7);
+}
+
+#lang-quick-ka[hidden] {
+  display: none !important;
 }
 
 .dropdown-menu {
