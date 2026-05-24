@@ -26,15 +26,30 @@ npm start
 
 Category links like `products.html?category=headphones` will load filtered products from MySQL.
 
-## GitHub Pages
+## GitHub Pages (products now load)
 
-You can host the **frontend** on GitHub Pages, but you still need the **API + database** hosted elsewhere (e.g. Render, Railway, a VPS). Then set your deployed API URL in `js/config.js`:
+GitHub cannot run MySQL directly. The site loads products from **`data/products.json`** on GitHub Pages (TVs, headphones, speakers, filters).
 
-```javascript
-window.API_BASE = "https://your-node-app.onrender.com";
+### Sync your real database to GitHub
+
+1. Start XAMPP MySQL.
+2. Run:
+
+```bash
+npm run export-products
 ```
 
-Without that, the products page will explain that the database is not reachable from GitHub alone.
+3. Commit and push `data/products.json`.
+
+Repeat whenever you change products in phpMyAdmin.
+
+### Optional: live database on GitHub (advanced)
+
+1. Host MySQL online (Railway, Aiven, etc.) and import `db/init.sql` + your data.
+2. Deploy `server.js` on [Render](https://render.com) using `render.yaml` and set `DB_*` env vars.
+3. In `js/config.js`, set `window.API_BASE` to your Render URL.
+
+Optional GitHub Action: add secrets `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, then run **Actions → Sync products to GitHub Pages**.
 
 ## Project layout
 

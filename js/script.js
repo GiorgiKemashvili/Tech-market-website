@@ -326,6 +326,10 @@ function getApiBase() {
   return window.location.origin;
 }
 
+function isGitHubPages() {
+  return window.location.hostname.endsWith("github.io");
+}
+
 function showProductsMessage(productList, title, detail) {
   productList.innerHTML = `
     <div class="text-center mt-5 col-12">
@@ -333,6 +337,98 @@ function showProductsMessage(productList, title, detail) {
       <p class="text-muted">${detail}</p>
     </div>
   `;
+}
+
+function filterProducts(products, category = "", search = "") {
+  let list = Array.isArray(products) ? products : [];
+
+  if (category) {
+    const cat = category.toLowerCase();
+    list = list.filter(
+      (p) => p.category && String(p.category).toLowerCase() === cat
+    );
+  }
+
+  if (search) {
+    const s = search.toLowerCase();
+    list = list.filter((p) => {
+      const name = p.name ? String(p.name).toLowerCase() : "";
+      const cat = p.category ? String(p.category).toLowerCase() : "";
+      return (
+        name.includes(s) ||
+        cat.includes(s) ||
+        (s === "tv" && cat === "tvs") ||
+        (s === "tvs" && cat === "tvs") ||
+        (s === "speaker" && cat === "speakers") ||
+        (s === "speakers" && cat === "speakers") ||
+        (s === "headphone" && cat === "headphones") ||
+        (s === "headphones" && cat === "headphones")
+      );
+    });
+  }
+
+  return list;
+}
+
+function renderProducts(productList, products) {
+  productList.innerHTML = "";
+
+  if (products.length === 0) {
+    productList.innerHTML = `
+      <div class="text-center mt-5">
+        <h4 class="text-danger fw-bold">No products found</h4>
+        <p class="text-muted">Try another search or category.</p>
+      </div>
+    `;
+    return;
+  }
+
+  products.forEach((product) => {
+    const card = document.createElement("div");
+    card.className = "card m-2";
+    card.style.width = "18rem";
+
+    card.innerHTML = `
+      <img src="${product.image}" class="card-img-top" alt="${product.name}">
+      <div class="card-body text-center">
+        <h5 class="card-title">${product.name}</h5>
+        <p class="card-text">$${product.price}</p>
+        <button class="btn btn-info purchase-btn text-white">Add to Cart</button>
+      </div>
+    `;
+
+    productList.appendChild(card);
+  });
+}
+
+async function loadProductsFromApi(apiBase, category, search) {
+  const params = new URLSearchParams();
+  if (category) params.set("category", category);
+  if (search) params.set("q", search);
+
+  const url = `${apiBase}/api/products${params.toString() ? `?${params}` : ""}`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`API error: ${response.status}`);
+  }
+
+  const contentType = response.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    throw new Error("Server did not return JSON (is the API running?)");
+  }
+
+  const products = await response.json();
+  return Array.isArray(products) ? products : [];
+}
+
+async function loadProductsFromStatic(category, search) {
+  const url = new URL("data/products.json", window.location.href).href;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Could not load ${url}`);
+  }
+  const products = await response.json();
+  return filterProducts(products, category, search);
 }
 
 // =======================================
@@ -343,70 +439,32 @@ async function loadProducts(category = "", search = "") {
   if (!productList) return;
 
   const apiBase = getApiBase();
-  if (!apiBase) {
-    showProductsMessage(
-      productList,
-      "Products are not available on GitHub Pages alone",
-      "GitHub hosts only HTML/CSS/JS. Your MySQL database in XAMPP runs on your PC. Run npm start locally, or deploy server.js + MySQL and set window.API_BASE in js/config.js."
-    );
-    return;
-  }
 
   try {
-    const params = new URLSearchParams();
-    if (category) params.set("category", category);
-    if (search) params.set("q", search);
+    let products;
 
-    const url = `${apiBase}/api/products${params.toString() ? `?${params}` : ""}`;
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`API error: ${response.status}`);
-    }
-
-    const contentType = response.headers.get("content-type") || "";
-    if (!contentType.includes("application/json")) {
-      throw new Error("Server did not return JSON (is the API running?)");
-    }
-
-    let products = await response.json();
-    if (!Array.isArray(products)) {
-      products = [];
-    }
-
-    productList.innerHTML = "";
-
-    if (products.length === 0) {
-      productList.innerHTML = `
-        <div class="text-center mt-5">
-          <h4 class="text-danger fw-bold">No products found</h4>
-          <p class="text-muted">Try another search or category.</p>
-        </div>
-      `;
+    if (apiBase) {
+      products = await loadProductsFromApi(apiBase, category, search);
+    } else if (isGitHubPages()) {
+      products = await loadProductsFromStatic(category, search);
+    } else {
+      showProductsMessage(
+        productList,
+        "Products are not available here",
+        "Run npm start locally, or open your GitHub Pages site."
+      );
       return;
     }
 
-    products.forEach((product) => {
-      const card = document.createElement("div");
-      card.className = "card m-2";
-      card.style.width = "18rem";
-
-      card.innerHTML = `
-        <img src="${product.image}" class="card-img-top" alt="${product.name}">
-        <div class="card-body text-center">
-          <h5 class="card-title">${product.name}</h5>
-          <p class="card-text">$${product.price}</p>
-          <button class="btn btn-info purchase-btn text-white">Add to Cart</button>
-        </div>
-      `;
-
-      productList.appendChild(card);
-    });
+    renderProducts(productList, products);
   } catch (err) {
     console.error("Error loading products:", err);
     showProductsMessage(
       productList,
       "Could not load products",
-      "Start XAMPP MySQL, then run npm start and open http://localhost:3000/products.html"
+      apiBase
+        ? "Check that the API and database are running."
+        : "Run: npm run export-products (with XAMPP on), commit data/products.json, and push."
     );
   }
 }
