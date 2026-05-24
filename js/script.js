@@ -307,43 +307,71 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // =======================================
+// API base (local Node server vs GitHub Pages)
+// =======================================
+function getApiBase() {
+  if (window.API_BASE) {
+    return String(window.API_BASE).replace(/\/$/, "");
+  }
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1") {
+    if (window.location.port === "3000") {
+      return window.location.origin;
+    }
+    return "http://localhost:3000";
+  }
+  if (host.endsWith("github.io")) {
+    return "";
+  }
+  return window.location.origin;
+}
+
+function showProductsMessage(productList, title, detail) {
+  productList.innerHTML = `
+    <div class="text-center mt-5 col-12">
+      <h4 class="text-danger fw-bold">${title}</h4>
+      <p class="text-muted">${detail}</p>
+    </div>
+  `;
+}
+
+// =======================================
 // 🛒პროდუქტების ჩატვირთვა (გამოიყენება ღილაკების + ძიების მიერ)
 // =======================================
 async function loadProducts(category = "", search = "") {
+  const productList = document.getElementById("product-list");
+  if (!productList) return;
+
+  const apiBase = getApiBase();
+  if (!apiBase) {
+    showProductsMessage(
+      productList,
+      "Products are not available on GitHub Pages alone",
+      "GitHub hosts only HTML/CSS/JS. Your MySQL database in XAMPP runs on your PC. Run npm start locally, or deploy server.js + MySQL and set window.API_BASE in js/config.js."
+    );
+    return;
+  }
+
   try {
-    const response = await fetch("http://localhost:3000/api/products");
+    const params = new URLSearchParams();
+    if (category) params.set("category", category);
+    if (search) params.set("q", search);
+
+    const url = `${apiBase}/api/products${params.toString() ? `?${params}` : ""}`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status}`);
+    }
+
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      throw new Error("Server did not return JSON (is the API running?)");
+    }
+
     let products = await response.json();
-
-    // გაფილტრო კატეგორიის მიხედვით
-    if (category) {
-      const cat = category.toLowerCase();
-      products = products.filter(
-        (p) => p.category && p.category.toLowerCase() === cat
-      );
+    if (!Array.isArray(products)) {
+      products = [];
     }
-
-    // გაფილტრო საძიებო სიტყვების მიხედვით
-    if (search) {
-      const s = search.toLowerCase();
-      products = products.filter((p) => {
-        const name = p.name ? p.name.toLowerCase() : "";
-        const cat = p.category ? p.category.toLowerCase() : "";
-
-        return (
-          name.includes(s) ||
-          cat.includes(s) ||
-          (s === "tv" && cat === "tvs") ||
-          (s === "tvs" && cat === "tvs") ||
-          (s === "speaker" && cat === "speakers") ||
-          (s === "speakers" && cat === "speakers") ||
-          (s === "headphone" && cat === "headphones") ||
-          (s === "headphones" && cat === "headphones")
-        );
-      });
-    }
-
-    const productList = document.getElementById("product-list");
-    if (!productList) return;
 
     productList.innerHTML = "";
 
@@ -375,6 +403,11 @@ async function loadProducts(category = "", search = "") {
     });
   } catch (err) {
     console.error("Error loading products:", err);
+    showProductsMessage(
+      productList,
+      "Could not load products",
+      "Start XAMPP MySQL, then run npm start and open http://localhost:3000/products.html"
+    );
   }
 }
 

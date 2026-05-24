@@ -1229,3 +1229,36 @@ html, body {
   font-size: 2rem;      
   font-weight: bold;    
 }
+
+/* ===========================
+   Language Translator Dropdown
+   =========================== */
+#language-btn {
+  transition: color 0.3s ease;
+}
+
+#language-btn:hover {
+  color: #00b8d4 !important;
+}
+
+.dropdown-menu {
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+}
+
+.dropdown-item {
+  color: #333;
+  padding: 0.75rem 1rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #00b8d4;
+  color: white;
+}
+
+.dropdown-item.active {
+  background-color: #00c0f0;
+  color: white;
+}

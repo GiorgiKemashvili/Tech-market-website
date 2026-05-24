@@ -68,6 +68,18 @@
           </ul>
         </div>
         <div class="vr text-white"></div>
+        <!-- Language Translator -->
+        <div class="dropdown text-end small">
+          <span>ენა</span><br>
+          <button id="language-btn" class="btn btn-sm text-white dropdown-toggle p-0 border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <strong>ქართული</strong>
+          </button>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" onclick="translatePage('georgian')">ქართული</a></li>
+            <li><a class="dropdown-item" href="#" onclick="translatePage('english')">English</a></li>
+          </ul>
+        </div>
+        <div class="vr text-white"></div>
       <!-- Header section -->
   <div class="text-end small">
   <span id="loginBtn" class="link">
@@ -867,9 +879,8 @@
     </div>
   </div>
  </footer>
+ <script src="js/config.js"></script>
  <script src="js/script.js"></script>
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-<script src="js/vue-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
