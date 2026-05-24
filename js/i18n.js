@@ -182,7 +182,7 @@
   const SORTED_KEYS = Object.keys(DICT).sort((a, b) => b.length - a.length);
 
   const textOriginals = new WeakMap();
-  const attrOriginals = new WeakMap();
+  const attrOriginals = new Map();
 
   let currentLang = "ka";
 
@@ -244,8 +244,15 @@
 
   function applyAttributes(root) {
     captureAttributes(root);
-    attrOriginals.forEach((store, el) => {
-      if (!root.contains(el) && root !== document) return;
+
+    const elements =
+      root === document
+        ? [...attrOriginals.keys()]
+        : [...root.querySelectorAll("[placeholder], [title], [aria-label]")];
+
+    elements.forEach((el) => {
+      const store = attrOriginals.get(el);
+      if (!store) return;
       Object.keys(store).forEach((attr) => {
         const original = store[attr];
         el.setAttribute(
