@@ -1262,3 +1262,7 @@ html, body {
   background-color: #00c0f0;
   color: white;
 }
+
+.lang-option.active {
+  font-weight: 600;
+}

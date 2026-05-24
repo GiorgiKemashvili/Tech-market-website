@@ -337,6 +337,7 @@ function showProductsMessage(productList, title, detail) {
       <p class="text-muted">${detail}</p>
     </div>
   `;
+  if (window.I18N) window.I18N.translateSubtree(productList);
 }
 
 function filterProducts(products, category = "", search = "") {
@@ -376,10 +377,11 @@ function renderProducts(productList, products) {
   if (products.length === 0) {
     productList.innerHTML = `
       <div class="text-center mt-5">
-        <h4 class="text-danger fw-bold">No products found</h4>
-        <p class="text-muted">Try another search or category.</p>
+        <h4 class="text-danger fw-bold">პროდუქტი ვერ მოიძებნა</h4>
+        <p class="text-muted">სცადეთ სხვა ძიება ან კატეგორია.</p>
       </div>
     `;
+    if (window.I18N) window.I18N.translateSubtree(productList);
     return;
   }
 
@@ -393,12 +395,14 @@ function renderProducts(productList, products) {
       <div class="card-body text-center">
         <h5 class="card-title">${product.name}</h5>
         <p class="card-text">$${product.price}</p>
-        <button class="btn btn-info purchase-btn text-white">Add to Cart</button>
+        <button class="btn btn-info purchase-btn text-white">კალათაში დამატება</button>
       </div>
     `;
 
     productList.appendChild(card);
   });
+
+  if (window.I18N) window.I18N.translateSubtree(productList);
 }
 
 async function loadProductsFromApi(apiBase, category, search) {
@@ -450,8 +454,8 @@ async function loadProducts(category = "", search = "") {
     } else {
       showProductsMessage(
         productList,
-        "Products are not available here",
-        "Run npm start locally, or open your GitHub Pages site."
+        "პროდუქტები აქ ხელმისაწვდომი არ არის",
+        "გაუშვით npm start ან გახსენით GitHub Pages საიტი."
       );
       return;
     }
@@ -461,10 +465,10 @@ async function loadProducts(category = "", search = "") {
     console.error("Error loading products:", err);
     showProductsMessage(
       productList,
-      "Could not load products",
+      "პროდუქტების ჩატვირთვა ვერ მოხერხდა",
       apiBase
-        ? "Check that the API and database are running."
-        : "Run: npm run export-products (with XAMPP on), commit data/products.json, and push."
+        ? "შეამოწმეთ API და ბაზა ჩართულია თუ არა."
+        : "გაუშვით: npm run export-products (XAMPP-ით), შემდეგ commit და push data/products.json."
     );
   }
 }

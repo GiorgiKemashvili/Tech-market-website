@@ -47,7 +47,7 @@
 
       <!-- Search Bar -->
      <div class="input-group w-50">
-      <input type="text" class="form-control" id="searchInput" placeholder="Search for products...">
+      <input type="text" class="form-control" id="searchInput" placeholder="პროდუქტების ძიება...">
       <button class="btn search-btn" id="searchButton">
       <i class="bi bi-search"></i>
       </button>
@@ -77,8 +77,8 @@
             <strong>ქართული</strong>
           </button>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#" onclick="translatePage('georgian')">ქართული</a></li>
-            <li><a class="dropdown-item" href="#" onclick="translatePage('english')">English</a></li>
+            <li><a class="dropdown-item lang-option" href="#" data-lang="ka" onclick="translatePage('georgian'); return false;">ქართული</a></li>
+            <li><a class="dropdown-item lang-option" href="#" data-lang="en" onclick="translatePage('english'); return false;">English</a></li>
           </ul>
         </div>
         <div class="vr text-white"></div>
@@ -144,6 +144,7 @@
 
   <div id="product-list" class="d-flex flex-wrap justify-content-center"></div>
 </div>
+<script src="js/i18n.js"></script>
 <script src="js/config.js"></script>
 <script src="js/script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
