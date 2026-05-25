@@ -8,7 +8,7 @@
 - PHP
 - MySQL (your XAMPP / phpMyAdmin database)
 
-The products live in **MySQL on your computer**. The site loads them through **`/api/products`** in `server.js`, which only works when that server is running and connected to the database.
+The products live in **MySQL on my computer**. The site loads them through **`/api/products`** in `server.js`, which only works when that server is running and connected to the database.
 
 
 
