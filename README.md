@@ -8,7 +8,7 @@
 - PHP
 - MySQL (your XAMPP / phpMyAdmin database)
 
-Your products live in **MySQL on your computer**. The site loads them through **`/api/products`** in `server.js`, which only works when that server is running and connected to the database.
+My products live in **MySQL on my computer**. The site loads them through **`/api/products`** in `server.js`, which only works when that server is running and connected to the database.
 
 ## Run locally (recommended for development)
 
@@ -28,9 +28,11 @@ Category links like `products.html?category=headphones` will load filtered produ
 
 ## GitHub Pages (products now load)
 
-GitHub cannot run MySQL directly. The site loads products from **`data/products.json`** on GitHub Pages (TVs, headphones, speakers, filters).
+GitHub cannot run MySQL directly. My site loads products from **`data/products.json`** on GitHub Pages (TVs, headphones, speakers, filters).
 
-### Sync your real database to GitHub
+That means the live site does not need my local XAMPP database to display products. Instead, the product list is stored as a static JSON file in `data/products.json`, and the front-end JavaScript reads that file directly.
+
+### Sync my real database to GitHub
 
 1. Start XAMPP MySQL.
 2. Run:
@@ -47,7 +49,7 @@ Repeat whenever you change products in phpMyAdmin.
 
 1. Host MySQL online (Railway, Aiven, etc.) and import `db/init.sql` + your data.
 2. Deploy `server.js` on [Render](https://render.com) using `render.yaml` and set `DB_*` env vars.
-3. In `js/config.js`, set `window.API_BASE` to your Render URL.
+3. In `js/config.js`, set `window.API_BASE` to the Render URL.
 
 Optional GitHub Action: add secrets `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, then run **Actions → Sync products to GitHub Pages**.
 
