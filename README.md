@@ -6,7 +6,7 @@
 
 - Node.js (`server.js`)
 - PHP
-- MySQL (your XAMPP / phpMyAdmin database)
+- MySQL (my XAMPP / phpMyAdmin database)
 
 My products live in **MySQL on my computer**. The site loads them through **`/api/products`** in `server.js`, which only works when that server is running and connected to the database.
 
