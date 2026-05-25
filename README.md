@@ -6,10 +6,15 @@
 
 - Node.js (`server.js`)
 - PHP
-- MySQL (your XAMPP / phpMyAdmin database)
+- MySQL (my XAMPP / phpMyAdmin database)
 
-The products live in **MySQL on my computer**. The site loads them through **`/api/products`** in `server.js`, which only works when that server is running and connected to the database.
+My products live in **MySQL on my computer**. The site loads them through **`/api/products`** in `server.js`, which only works when that server is running and connected to the database.
 
+## GitHub Pages (products now load)
+
+GitHub cannot run MySQL directly. My site loads products from **`data/products.json`** on GitHub Pages (TVs, headphones, speakers, filters).
+
+That means the live site does not need my local XAMPP database to display products. Instead, the product list is stored as a static JSON file in `data/products.json`, and the front-end JavaScript reads that file directly.
 
 
 ## Project layout
