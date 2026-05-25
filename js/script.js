@@ -1,14 +1,85 @@
 // =======================================
-// 🌍 ქვეყნის & ვალუტის არჩევა
+// 🌍 Currency Conversion System
 // =======================================
+
+// Conversion rates (base currency: GEL)
+const CURRENCY_RATES = {
+  'GEL': { rate: 1, symbol: 'ლ' },
+  'EUR': { rate: 0.0029, symbol: '€' },
+  'USD': { rate: 0.0037, symbol: '$' },
+  'GBP': { rate: 0.0029, symbol: '£' }
+};
+
+const CURRENCY_CODES = {
+  'Georgia': 'GEL',
+  'Germany': 'EUR',
+  'USA': 'USD',
+  'UK': 'GBP'
+};
+
+// Get current currency from localStorage, default to GEL
+function getCurrentCurrency() {
+  return localStorage.getItem('selectedCurrency') || 'GEL';
+}
+
+// Convert price from GEL to target currency
+function convertPrice(priceInGEL, targetCurrency = null) {
+  const currency = targetCurrency || getCurrentCurrency();
+  const rate = CURRENCY_RATES[currency]?.rate || 1;
+  return (parseFloat(priceInGEL) * rate).toFixed(2);
+}
+
+// Get currency symbol
+function getCurrencySymbol(currency = null) {
+  const curr = currency || getCurrentCurrency();
+  return CURRENCY_RATES[curr]?.symbol || '$';
+}
+
 function updateCountry(country, currency) {
-  const button = document.getElementById("country-btn");
-  if (button) {
-    button.innerHTML = `<strong>${country} (${currency})</strong>`;
+  const countryBtn = document.getElementById("country-btn");
+  if (countryBtn) {
+    countryBtn.innerHTML = `<strong>${country} (${currency})</strong>`;
+  }
+  
+  // Save currency code to localStorage
+  const currencyCode = CURRENCY_CODES[country];
+  if (currencyCode) {
+    localStorage.setItem('selectedCurrency', currencyCode);
+  }
+  
+  // Re-render products with new currency
+  const productList = document.getElementById("product-list");
+  if (productList && window.currentProducts) {
+    renderProducts(productList, window.currentProducts);
+  }
+}
+
+// Initialize currency from localStorage on page load
+function initializeCurrency() {
+  const savedCurrency = getCurrentCurrency();
+  const currencyButton = document.getElementById('country-btn');
+  
+  if (currencyButton && savedCurrency !== 'GEL') {
+    // Find the country name for the saved currency
+    for (const [country, code] of Object.entries(CURRENCY_CODES)) {
+      if (code === savedCurrency) {
+        const currencyDisplay = CURRENCY_RATES[code].symbol;
+        currencyButton.innerHTML = `<strong>${country} (${savedCurrency} ${currencyDisplay})</strong>`;
+        break;
+      }
+    }
   }
 }
 
 // =======================================
+// 🌍 ქვეყნის & ვალუტის არჩევა
+// =======================================
+
+// Initialize currency on page load (all pages)
+document.addEventListener("DOMContentLoaded", () => {
+  initializeCurrency();
+});
+
 // 🎧 HERO კარუსელის გადაფურცვლა (მხოლოდ ინდექსი)
 // =======================================
 document.addEventListener("DOMContentLoaded", () => {
@@ -385,16 +456,25 @@ function renderProducts(productList, products) {
     return;
   }
 
+  // Store current products for currency re-rendering
+  window.currentProducts = products;
+  
+  const currentCurrency = getCurrentCurrency();
+  const currencySymbol = getCurrencySymbol(currentCurrency);
+
   products.forEach((product) => {
     const card = document.createElement("div");
     card.className = "card m-2";
     card.style.width = "18rem";
+    
+    // Convert price based on current currency
+    const convertedPrice = convertPrice(product.price, currentCurrency);
 
     card.innerHTML = `
       <img src="${product.image}" class="card-img-top" alt="${product.name}">
       <div class="card-body text-center">
         <h5 class="card-title">${product.name}</h5>
-        <p class="card-text">$${product.price}</p>
+        <p class="card-text">${currencySymbol}${convertedPrice}</p>
         <button class="btn btn-info purchase-btn text-white">კალათაში დამატება</button>
       </div>
     `;
@@ -504,6 +584,9 @@ async function loadProducts(category = "", search = "") {
 
 // When on products.html, auto-load using URL params
 document.addEventListener("DOMContentLoaded", () => {
+  // Initialize currency from saved preference
+  initializeCurrency();
+  
   const productList = document.getElementById("product-list");
   if (!productList) return; // not on products page
 
