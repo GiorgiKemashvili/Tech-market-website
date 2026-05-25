@@ -35,6 +35,20 @@ function getCurrencySymbol(currency = null) {
   return CURRENCY_RATES[curr]?.symbol || '$';
 }
 
+// Update all prices on index.html based on current currency
+function updateIndexPrices() {
+  const currentCurrency = getCurrentCurrency();
+  const currencySymbol = getCurrencySymbol(currentCurrency);
+  
+  // Find all elements with data-price attribute
+  const priceElements = document.querySelectorAll('[data-price]');
+  priceElements.forEach((element) => {
+    const originalPrice = parseFloat(element.dataset.price);
+    const convertedPrice = convertPrice(originalPrice, currentCurrency);
+    element.textContent = `${currencySymbol}${convertedPrice}`;
+  });
+}
+
 function updateCountry(country, currency) {
   const countryBtn = document.getElementById("country-btn");
   if (countryBtn) {
@@ -47,11 +61,14 @@ function updateCountry(country, currency) {
     localStorage.setItem('selectedCurrency', currencyCode);
   }
   
-  // Re-render products with new currency
+  // Re-render products on products.html if present
   const productList = document.getElementById("product-list");
   if (productList && window.currentProducts) {
     renderProducts(productList, window.currentProducts);
   }
+  
+  // Update prices on index.html if present
+  updateIndexPrices();
 }
 
 // Initialize currency from localStorage on page load
@@ -69,6 +86,9 @@ function initializeCurrency() {
       }
     }
   }
+  
+  // Update prices on index.html if present
+  updateIndexPrices();
 }
 
 // =======================================
