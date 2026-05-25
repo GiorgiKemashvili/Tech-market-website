@@ -526,14 +526,23 @@ document.addEventListener("DOMContentLoaded", () => {
   // მიიღე მომხმარებლის სახელი ადგილობრივი საცავიდან
   const username = localStorage.getItem("username");
 
-  //  უნიკალური გასაღების შექმა მომხმარებლისთვის
+  // უნიკალური გასაღების შექმა მომხმარებლისთვის
   const userKey = username ? `newsletter_${username}` : "newsletter_guest";
 
+  // შეინახე ბმული ღილაკის თავდაპირველი ტექსტი
+  const defaultSubscribeText = subscribeBtn.dataset.defaultText || subscribeBtn.innerHTML;
+  subscribeBtn.dataset.defaultText = defaultSubscribeText;
+
   // ჩატვირთე სტატუსი ადგილობრივი საცავიდან
-  if (localStorage.getItem(userKey) === "true") {
+  const isSubscribed = localStorage.getItem(userKey) === "true";
+  if (isSubscribed) {
     subscribeBtn.disabled = true;
     subscribeBtn.innerHTML = "Joined ✅";
     subscribeStatus.style.display = "inline";
+  } else {
+    subscribeBtn.disabled = false;
+    subscribeBtn.innerHTML = defaultSubscribeText;
+    subscribeStatus.style.display = "none";
   }
 
   // დაწკაპუნების დამუშავება

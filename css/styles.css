@@ -86,36 +86,6 @@ html, body {
   color: white;
 }
 
-.main-header .header-row {
-  display: grid;
-  grid-template-columns: auto minmax(180px, 1fr) auto;
-  align-items: center;
-  gap: 1rem 1.25rem;
-}
-
-.main-header .header-logo {
-  justify-self: start;
-}
-
-.main-header .header-search {
-  justify-self: center;
-  width: 100%;
-  max-width: 450px;
-  margin-left: 0 !important;
-}
-
-.main-header .header-utilities {
-  justify-self: end;
-  flex-wrap: nowrap;
-  white-space: nowrap;
-}
-
-.main-header .header-utilities .dropdown,
-.main-header .header-utilities .text-end,
-.main-header .header-utilities #loginBtn {
-  white-space: nowrap;
-}
-
 .logo img {
   width: 160px;
   height: 40px;
@@ -141,6 +111,9 @@ html, body {
 .form-control:focus {
   box-shadow: 0 0 0 0.2rem rgba(0, 0, 0, 0.315); 
   border-color: black;
+}
+.input-group.w-50 {
+  margin-left: 130px; /* adjust value as needed */
 }
 .input-group {
   max-width: 450px;
@@ -866,7 +839,7 @@ html, body {
    Make layout perfect on 320px
    ============================= */
 @media (max-width: 380px) {
-  .main-header .dropdown:not(.language-switcher) {
+  .dropdown {
     display: none;
   }
 }
@@ -1150,12 +1123,8 @@ html, body {
   }
 } */
  @media (max-width: 765px) {
-  .main-header .header-search {
+  .main-header .input-group.w-50 {
     display: none !important;
-  }
-
-  .main-header .header-row {
-    grid-template-columns: auto 1fr;
   }
 }
 
@@ -1264,33 +1233,12 @@ html, body {
 /* ===========================
    Language Translator Dropdown
    =========================== */
-.language-switcher {
-  flex-shrink: 0;
-  min-width: 5.5rem;
+#language-btn {
+  transition: color 0.3s ease;
 }
 
-.language-switcher .lang-label {
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.language-toggle {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.55rem !important;
-  border: 1px solid rgba(0, 200, 240, 0.85) !important;
-  border-radius: 999px;
-  background: rgba(0, 200, 240, 0.12);
-  box-shadow: 0 0 0 1px rgba(0, 200, 240, 0.25);
-  transition: color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-}
-
-#language-btn:hover,
-.language-toggle:hover {
-  color: #00e5ff !important;
-  background: rgba(0, 200, 240, 0.22);
-  box-shadow: 0 0 12px rgba(0, 200, 240, 0.45);
+#language-btn:hover {
+  color: #00b8d4 !important;
 }
 
 .dropdown-menu {

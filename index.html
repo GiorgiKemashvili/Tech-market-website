@@ -68,14 +68,13 @@
           </ul>
         </div>
         <div class="vr text-white"></div>
-        <!-- Language Translator (not auto-translated — always visible) -->
-        <div id="language-switcher" class="dropdown text-end small language-switcher" data-i18n-ignore>
-          <span class="lang-label">Language/ენა</span><br>
-          <button id="language-btn" class="btn btn-sm text-white dropdown-toggle p-0 border-0 language-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Change language">
-            <i class="bi bi-globe2" aria-hidden="true"></i>
+        <!-- Language Translator -->
+        <div class="dropdown text-end small">
+          <span>ენა</span><br>
+          <button id="language-btn" class="btn btn-sm text-white dropdown-toggle p-0 border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
             <strong>ქართული</strong>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end">
+          <ul class="dropdown-menu">
             <li><a class="dropdown-item lang-option" href="#" data-lang="ka" onclick="translatePage('georgian'); return false;">ქართული</a></li>
             <li><a class="dropdown-item lang-option" href="#" data-lang="en" onclick="translatePage('english'); return false;">English</a></li>
           </ul>
